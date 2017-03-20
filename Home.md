@@ -7,11 +7,11 @@ A SMM Measure is a small and independent software component which allow to retri
 The Measure Platform allow to create measure instance form this SMM Measure. The creation of an instance allow the platform to execute the SMM Measure  with specified parameters and inputs.
 
 ### Measure Packaging
-* [SMM Measure Structure](https://github.com/aabherve/measure-smm-measure-api/wiki/SMM-Measure-Structure)
-* [MetaData.xml](https://github.com/aabherve/measure-smm-measure-api/wiki/Metadata-File)
+* [SMM Measure Structure](https://github.com/ITEA3-Measure/SMMMeasureApi/wiki/SMM-Measure-Structure)
+* [MetaData.xml](https://github.com/ITEA3-Measure/SMMMeasureApi/wiki/Metadata-File)
 
 ### Measure Implementation
-* [Direct Measure](https://github.com/aabherve/measure-smm-measure-api/wiki/Direct-Measure)
-* [Derived Measure](https://github.com/aabherve/measure-smm-measure-api/wiki/Derived-Measure)
-* [Measurements](https://github.com/aabherve/measure-smm-measure-api/wiki/Measurements)
-* [Measure Properties](https://github.com/aabherve/measure-smm-measure-api/wiki/Measure-Properties)
+* [Direct Measure](https://github.com/ITEA3-Measure/SMMMeasureApi/wiki/Direct-Measure)
+* [Derived Measure](https://github.com/ITEA3-Measure/SMMMeasureApi/wiki/Derived-Measure)
+* [Measurements](https://github.com/ITEA3-Measure/SMMMeasureApi/wiki/Measurements)
+* [Measure Properties](https://github.com/ITEA3-Measure/SMMMeasureApi/wiki/Measure-Properties)
