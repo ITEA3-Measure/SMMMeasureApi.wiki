@@ -1,4 +1,4 @@
-## MetaData.xml  
+## MeasureMetaData.xml  
 
 The MetaData.xml file  contains meta-datas related to the SMM Measure:
 * Name and description of the Measure
@@ -44,7 +44,7 @@ The MetaData.xml file  contains meta-datas related to the SMM Measure:
 
 ## Product the MetaData.xml  file
 
-The MetaData.xml file can be generated using JAXB :
+The MeasureMetaData.xml file can be generated using JAXB :
 
 ---
 ```java
