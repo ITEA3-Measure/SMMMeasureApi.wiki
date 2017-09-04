@@ -2,7 +2,7 @@
 
 A Derived measure is used to defined a combined measure which will calculate new measurements using one or more measurements stored on measure platform.
 
-To defined a Direct Measure, implement the IDerivedMeasure interface. This interface will be called by the MeasurePlatform to calculate the measurement.
+To defined a Derived Measure, implement the IDerivedMeasure interface. This interface will be called by the MeasurePlatform to calculate the measurement.
 
 ---
 ```Java
