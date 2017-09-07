@@ -1,7 +1,7 @@
 ### Direct Measure  API
-A direct Measure is used to collect data in physical world. This kind of measure can be executed on Platform Side on on Client Side.
+A direct measure is used to collect data in physical world. This kind of measure can be executed on the platform on Client Side.
 
-To defined a Direct Measure, implement the IDirectMeasure interface. This interface will be calledby the MeasurePlatform to rettive the measurements.
+To defined a Direct Measure, implement the IDirectMeasure interface. This interface will be called by the MeasurePlatform to retrieve the measurements.
 
 ---
 ```Java
@@ -11,15 +11,15 @@ public interface IDirectMeasure {
 }
 ```
 ---
-* getMeasurement() : Calculate and  Return a  liste of Measurement.
-* getProperties() : Provide a way for the MeasurePlatform to communicate properties to DirectMeasure implementation.
+* getMeasurement(): calculates and returns a list of measurements.
+* getProperties(): provides a way for the Measure platform to communicate properties to DirectMeasure implementation.
 
 
-To implement a direct measure, please extend the **DirectMeasure **class.
+To implement a direct measure, please extend the **DirectMeasure** class.
 
 ### Direct Measure Example
 
-**RandomGenerator  : A toy measure whch return a random number between MinRange and MaxRange value at each call.**
+**RandomGenerator : A toy measure which returns a random number between MinRange and MaxRange value at each call.**
 
 ```Java
 public class RandomGenerator extends DirectMeasure {
