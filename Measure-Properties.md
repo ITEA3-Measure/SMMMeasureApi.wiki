@@ -1,13 +1,11 @@
-
-
-Measure properties allow to parametrise the execution of an SMM Measure.  When a measure is registred on  Measure Platform, this propertys are defined during during the creation of measure instance.
+Measure properties allow to parametrise the execution of an SMM Measure. When a measure is registred on the Measure Platform, this properties are defined during the creation of measure instance.
 
 ![](http://img11.hostingpics.net/pics/127316properties.png)
 
 
 ## Property Definition
 
-Propertys are defined in the MetaData.xml file.  The are identify by her name.
+Properties are defined in the MetaData.xml file.  They are identified by their name.
 
 ```xml
     <scopeProperties defaultValue="0" name="MinRange">
@@ -18,15 +16,15 @@ Propertys are defined in the MetaData.xml file.  The are identify by her name.
     </scopeProperties>
 ```
 
-## Usage of properties in Measure Implementation
+## Usage of properties in the measure implementation
 
-* **Retrive property**
+* **Retrieve property**
 
 ```Java
 String maxRange = getProperty("MaxRange");
 ```
 
-* **Update Property** : a measure can update the value of a property. The next executionof this measure will accexx to this updated value.
+* **Update Property**: a measure can update the value of a property. The next execution of this measure will access the updated value.
 
 ```Java
  getProperties().put("LastUpdate",new Long(new Date().getTime()).toString());
