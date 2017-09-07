@@ -1,8 +1,8 @@
 ## Derived Measure API
 
-A Derived measure is used to defined a combined measure which will calculate new measurements using one or more measurements stored on measure platform.
+A derived measure is used to define a combined measure which calculates new measurements using one or more measurements stored on the Measure platform.
 
-To defined a Derived Measure, implement the IDerivedMeasure interface. This interface will be called by the MeasurePlatform to calculate the measurement.
+To defined a derived measure, implement the IDerivedMeasure interface. This interface will be called by the Measure Platform to calculate the measurement.
 
 ---
 ```Java
@@ -14,11 +14,11 @@ public interface IDerivedMeasure {
 ```
 ---
 
-* calculateMeasurement() : Calculate and  Return a  liste of Measurement based on provided measurement imputs.
-* addMeasureInput() : Provide a way for the MeasurePlatform to communicate input measurementto the DerivedMeasure  implementation. 
-* getProperties() : Provide a way for the MeasurePlatform to communicate properties to the DerivedMeasure implementation.
+* calculateMeasurement(): Calculate and return a list of measurements based on provided measurement imputs.
+* addMeasureInput(): Provide a way for the Measure Platform to communicate input measurements to the DerivedMeasure  implementation. 
+* getProperties(): Provide a way for the Measure Platform to communicate properties to the Derived Measure implementation.
 
-To implement a derived measure, please extend the **DerivedMeasure **class.
+To implement a derived measure, please extend the **DerivedMeasure** class.
 
 
 ### Properties
@@ -28,11 +28,11 @@ https://github.com/aabherve/measure-smm-measure-api/wiki/Measure-Properties
 
 ### Inputs Measurements
 
-Required Measurements are defined on the MetaData.xml. Thes references are identified by a **measureRef** and a **role**.
-* The **measureRef ** is the  id the measure which can provide a measurement as imput.
-* The **role** is the Role of the imput in current Measurement. This role allow to identifyseveral instance of the same Measure in a DerivedMeasure.
-* The expirationDelay property  allow to filter as input the measures which has been calculated recently
-* The number property allow to select the number of input of this type which will be communicated to derived measure implementation by the platform.
+Required measurements are defined on the MetaData.xml. These references are identified by a **measureRef** and a **role**.
+* The **measureRef** is the id of the measure which can provide a measurement as input.
+* The **role** is the role of the imput in current measurement. This role allows to identify several instances of the same measure of a Derived Measure.
+* The **expirationDelay** property allows to filter as input the measures which has been calculated recently
+* The **number** property allows to select the number of inputs of this type which will be communicated to the derived measure implementation by the platform.
 
 ```xml
     <references expirationDelay="60000" measureRef="RandomGenerator" number="1">
@@ -43,11 +43,11 @@ Required Measurements are defined on the MetaData.xml. Thes references are ident
     </references>
 ```
 
-Inputs are defined when a Instance on the measure is created on MeasurePlatform
+Inputs are defined when an instance on the measure is created on the Measure Platform.
 
 ### Derived Measure Examples
 
-**RandomBinaryMeasure  : A toy measure whch return the result of a binary operation between two RandomGenerator result .**
+**RandomBinaryMeasure: A toy measure which returns the result of a binary operation between two RandomGenerator result .**
 
 ---
 ```Java
@@ -95,7 +95,7 @@ public class RandomBinaryMeasure extends DerivedMeasure {
 ```
 ---
 
-**RandomSumMeasure  : A toy measure whch return the sum of measurements provided by the RandomGenerator measure.**
+**RandomSumMeasure: A toy measure which returns the sum of measurements provided by the RandomGenerator measure.**
 
 ---
 ```Java
