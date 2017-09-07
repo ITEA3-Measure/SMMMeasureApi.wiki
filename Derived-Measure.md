@@ -47,7 +47,7 @@ Inputs are defined when an instance on the measure is created on the Measure Pla
 
 ### Derived Measure Examples
 
-**RandomBinaryMeasure: A toy measure which returns the result of a binary operation between two RandomGenerator result .**
+**RandomBinaryMeasure**: A toy measure which returns the result of a binary operation between two RandomGenerator result
 
 ---
 ```Java
@@ -95,7 +95,7 @@ public class RandomBinaryMeasure extends DerivedMeasure {
 ```
 ---
 
-**RandomSumMeasure: A toy measure which returns the sum of measurements provided by the RandomGenerator measure.**
+**RandomSumMeasure**: A toy measure which returns the sum of measurements provided by the RandomGenerator measure.
 
 ---
 ```Java
