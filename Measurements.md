@@ -1,8 +1,8 @@
 ## Measurement Overview
 
-A Measurement is a data model used as input and output of SMM Measure.
+A Measurement is a data model used as input and output of SMM measure.
 
-A measurement has to extend the  IMeasurement  interface. A Measurement is presented as set of java elements which can be accessed via a Map. Each values ares accessed using a String identifier.
+A measurement has to extend the IMeasurement  interface. A measurement is presented as set of Java elements which can be accessed via a Map. All values are accessed using a String identifier.
 
 ---
 ```Java
@@ -15,9 +15,9 @@ public interface IMeasurement {
 
 ## Predefined Measurements
 
-The api provide some predefined measurements which can be used on Measure implementation :
+The API provides some predefined measurements which can be used in the measure implementation :
 
-* IntegerMeasurement : allow to manipulate numbers in measure implementation
+* IntegerMeasurement: allows to manipulate numbers in the measure implementation
 
 ---
 ```Java
@@ -29,9 +29,9 @@ The api provide some predefined measurements which can be used on Measure implem
 
 ## Custom Measurements Example
 
-Measure developer can defined custom measurements to manage her own set of data.
+A Measure developer can define custom measurements to manage her own set of data.
 
-The **SVNMeasurement** is used by a measure which collect COMMIT information provided by an SVN repository. It manage data related to th Autor of the commit, the Meassage onf the commit and the dante of the commit.
+The **SVNMeasurement** is used by a measure which collects COMMIT information provided by an SVN repository. It manages data related to the author of the commit, the message on the commit and the date of the commit.
 
 ---
 ```Java	
