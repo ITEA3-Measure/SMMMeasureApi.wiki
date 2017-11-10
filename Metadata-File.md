@@ -33,22 +33,43 @@ The MetaData.xml file  contains meta-datas related to the SMM Measure:
 |  |  |number| Default Number of instance of this input required|
 |  |  |expirationDelay|Filter old measurement|
 |references-role  |1||Role of the imput in current Measurement. This role allow to identifyseveral instance of the same Measure in a DerivedMeasure.|
+
+Example of a MeasureMetaData.xml file 
 ---
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Measure name="RandomBinaryMeasure" type="BINARY" unite="Numeric">
-    <description>A Test Measure delivering colculating the sum of random numbers</description>
-
-   <scopeProperties defaultValue="+" name="Operation">
-        <description>Applied Operation</description>
+<Measure name="RandomMeasure" type="DIRECT">
+    <description>Return a random measure and his variation</description>
+    <scopeProperties defaultValue="100" name="MaxRange" type="INTEGER">
+        <description>MaxRange</description>
     </scopeProperties>
-    <references expirationDelay="60000" measureRef="RandomGenerator" number="1">
-        <role>RandomNumber A</role>
-    </references>
-    <references expirationDelay="60000" measureRef="RandomGenerator" number="1">
-        <role>RandomNumber B</role>
-    </references>
- 
+    <scopeProperties defaultValue="0" name="MinRange" type="FLOAT">
+        <description>MinRange</description>
+    </scopeProperties>
+    <scopeProperties defaultValue="0" name="PreviousValue" type="DESABLE">
+        <description>PreviousValue</description>
+    </scopeProperties>
+    <scopeProperties defaultValue="Borned" name="Kind" type="ENUM">
+        <description>Kind</description>
+        <enumType>
+            <enumvalue label="Is Borrned" value="Borned"/>
+            <enumvalue label="Not Borrned" value="UnBorned"/>
+        </enumType>
+    </scopeProperties>
+    <scopeProperties name="TestDate" type="DATE">
+        <description>TestDate</description>
+    </scopeProperties>
+    <scopeProperties name="TestPassword" type="PASSWORD">
+        <description>TestPassword</description>
+    </scopeProperties>
+    <scopeProperties name="TestString" type="STRING">
+        <description>TestString</description>
+    </scopeProperties>
+    <unit name="RandomMeasurement">
+        <fields fieldName="FinalValue4" fieldType="u_double"/>
+        <fields fieldName="Variation4" fieldType="u_integer"/>
+        <fields fieldName="myDate" fieldType="u_date"/>
+    </unit>
 </Measure>
 ```
 ---
@@ -60,34 +81,53 @@ The MeasureMetaData.xml file can be generated using JAXB :
 ---
 ```java
 	public static void main(String[] args) {
-		SMMMeasure measure = new SMMMeasure();
-		measure.setName("RandomBinaryMeasure");
-		measure.setDescription("A Test Measure delivering colculating the sum of random numbers");
-		measure.setType(MeasureType.BINARY);
-		measure.setUnite(MeasureUnite.Numeric);
+	SMMMeasure measure = new SMMMeasure();
+		measure.setName("RandomGenerator");
+		measure.setDescription("A Test Measure delivering a random number at each execution");
+		measure.setType(MeasureType.DIRECT);
+		measure.setCategory("Test");
+		measure.setProvider("Softeam");
 		
+		MeasureUnit unit = new MeasureUnit();
+		MeasureUnitField f1 = new MeasureUnitField();
+		f1.setFieldName("postDate");
+		f1.setFieldType(FieldType.u_date);
+		unit.getFields().add(f1);
 		
+		MeasureUnitField f2 = new MeasureUnitField();
+		f2.setFieldName("myValue");
+		f2.setFieldType(FieldType.u_double);
+		unit.getFields().add(f2);
+		
+		measure.setUnit(unit);
+
 		ScopeProperty minRange = new ScopeProperty();
-		minRange.setName("Operation");
-		minRange.setDescription("Applied Operation");
-		minRange.setDefaultValue("+");
+		minRange.setName("MinRange");
+		minRange.setDescription("Min range of RandomGenerator");
+		minRange.setDefaultValue("0");
+		minRange.setType(ScopePropertyType.INTEGER);
+
+		ScopeProperty maxRange = new ScopeProperty();
+		maxRange.setName("MaxRange");
+		maxRange.setDescription("Max range of RandomGenerator");
+		maxRange.setDefaultValue("100");
+		maxRange.setType(ScopePropertyType.INTEGER);
+		
+		ScopeProperty delta = new ScopeProperty();
+		delta.setName("Delta");
+		delta.setDescription("Delta max between 2 value ");
+		delta.setDefaultValue("5");
+		delta.setType(ScopePropertyType.INTEGER);
+		
+		ScopeProperty previous = new ScopeProperty();
+		previous.setName("PreviousValue");	
+		previous.setDefaultValue("0");
+		previous.setType(ScopePropertyType.DESABLE);
+
 		measure.getScopeProperties().add(minRange);
-		
-		MeasureReference ref1 = new MeasureReference();
-		ref1.setExpirationDelay(new Long(60000));
-		ref1.setMeasureRef("RandomGenerator");
-		ref1.setNumber(1);	
-		ref1.setRole("RandomNumber A");
-		
-		measure.getReferences().add(ref1);
-		
-		MeasureReference ref2 = new MeasureReference();
-		ref2.setExpirationDelay(new Long(60000));
-		ref2.setMeasureRef("RandomGenerator");
-		ref2.setNumber(1);	
-		ref2.setRole("RandomNumber B");
-		
-		measure.getReferences().add(ref2);
+		measure.getScopeProperties().add(maxRange);
+		measure.getScopeProperties().add(delta);
+		measure.getScopeProperties().add(previous);
 		
 		File xmlTmpFile = File.createTempFile("SMMMeasure", "xml");
 
