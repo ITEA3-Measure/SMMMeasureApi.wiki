@@ -1,9 +1,9 @@
 ## MeasureMetaData.xml  
 
 The MetaData.xml file  contains meta-datas related to the SMM Measure:
-* Name and description of the Measure
+* Name, description, catgory and provider of the Measure
 * Type of the Measure
-* Unite of the Measure
+* Unite (data model) of the measure
 * List of properties of the measure
 * List of references  for Derived Measure (inputs form others measures)
 
@@ -12,13 +12,23 @@ The MetaData.xml file  contains meta-datas related to the SMM Measure:
 | Measure  |1| | The Measure |
 | | |name| Name / Id of the Measure|
 | | |type| SMM Type of the measure : [DIRECT,COLLECTIVE,RACKING,GRADE,BINARY,COUNTING,ESCALED,RATIO]|
-| | |unite| Unite of the Measurement return by the Measure|
-| description|1 | | Description of the Measure|
-| scopeProperties |* | | A property user to configure the execution of the measure|
+| | |category| Classification of the measure by category|
+| | |provider| People / Entity which developed the measure|
+| description|1 (Measure)| | Description of the Measure|
+| unite|1 (Measure)|| DataModel of measurements returned by the measure |
+| fields|* (unite)|| A Field of the measure unite |
+|  | |fieldName| Name of the field|
+|  | |fieldType| Type of the field : [u_text,u_integer,u_long,u_date,u_boolean,u_float,u_geo_point,...]|
+| scopeProperties |* (Measure)| | A property user to configure the execution of the measure|
 |  | |name| Name of the property|
 |  | |defaultValue| Default value of the property|
-| scopeProperties-description  |1|| Description of the property|
-| references |* | |References to inputs required by DErived Measures|
+|  | |type| Type of the property :[STRING,INTEGER,FLOAT,DATE,ENUM,PASSWORD,DESABLE]|
+| description  |1(scopeProperties )|| Description of the scope property|
+| enumType|1(scopeProperties)|| Emum  definition for scopeProperties of type ENUM|
+| enumvalue|*(enumType)|| Emum values|
+|  | |label| label of the enum entry|
+|  | |value| value of the enum entry|
+| references |* (Measure)| |References to inputs required by Derived Measures|
 |  |  |measureRef|Name of the required measure|
 |  |  |number| Default Number of instance of this input required|
 |  |  |expirationDelay|Filter old measurement|
@@ -28,6 +38,7 @@ The MetaData.xml file  contains meta-datas related to the SMM Measure:
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Measure name="RandomBinaryMeasure" type="BINARY" unite="Numeric">
     <description>A Test Measure delivering colculating the sum of random numbers</description>
+
    <scopeProperties defaultValue="+" name="Operation">
         <description>Applied Operation</description>
     </scopeProperties>
